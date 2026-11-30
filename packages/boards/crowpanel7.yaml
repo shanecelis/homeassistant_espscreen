@@ -69,8 +69,8 @@ substitutions:
   TOUCH_MIRROR_X: "true"
   TOUCH_MIRROR_Y: "true"
   # GPIO19 and GPIO20 are the touch bus and also the chip's USB pins. From ESPHome 2026.3 the I2C driver leaves the
-  # USB D+ pull-up on GPIO20, and then nothing on the bus acknowledges (esphome/esphome#15356). Elecrow's example
-  # predates that. Clearing the pull-up before the bus starts is what lets the GT911 answer.
+  # USB D+ pull-up on GPIO20, and then the bus never moves (esphome/esphome#15356). Elecrow's example predates that.
+  # Clearing the pull-up lets the bus complete a transaction. On the board tried here the bus then answers nothing.
   BOOT_BEFORE_I2C: |-
     CLEAR_PERI_REG_MASK(USB_SERIAL_JTAG_CONF0_REG, USB_SERIAL_JTAG_DP_PULLUP);
     ESP_LOGI("touch", "USB D+ pull-up released so the touch bus can use GPIO20");
@@ -163,12 +163,13 @@ touchscreen:
       y_min: 0
       y_max: ${PANEL_H}
 
-# ESPHome has no model for this board, so it is the generic RGB model. Elecrow's V1/V2 example (7.0-ESPHome.yaml) is
-# rpi_dpi_rgb. It sets the pins, RGB, inverted colours and 16 MHz, and leaves the porches and the clock edge out.
-# That driver fills those in: porches of 10, 10 and 20 horizontally and 10, 10 and 10 vertically, and an inverted
-# pixel clock. The RPI model here has no such defaults (an omitted clock is 40 MHz), so the same numbers are written
-# out. The blue bits are 15, 7, 6, 5, 4, least significant first, which is what that example lists. GPIO0 is the
-# pixel clock, so it is not the standby key. GPIO0, GPIO3, GPIO45 and GPIO46 are strapping pins.
+# ESPHome has no model for this board, so it is the generic RGB model. Elecrow's V1/V2 ESPHome lesson sets the pins,
+# inverts the colours and runs a 16 MHz clock, and leaves the porches out. That driver's defaults (pulses of 10) do
+# not sync this panel: the backlight comes on and the glass stays black. The V1/V2 Arduino that draws on this glass,
+# and Elecrow's later example, use 15 MHz, an inverted pixel clock, colours not inverted, a horizontal pulse of 48
+# with porches of 40 and 40, and a vertical pulse of 31 with a back porch of 13 and a front porch of 1. Those are the
+# numbers here. The blue bits are 15, 7, 6, 5, 4, least significant first, which is the Arduino's pin order. GPIO0
+# is the pixel clock, so it is not the standby key. GPIO0, GPIO3, GPIO45 and GPIO46 are strapping pins.
 display:
   - platform: mipi_rgb
     model: RPI
@@ -177,8 +178,8 @@ display:
       width: ${PANEL_W}
       height: ${PANEL_H}
     color_order: RGB
-    invert_colors: true
-    pclk_frequency: 16MHz
+    invert_colors: false
+    pclk_frequency: 15MHz
     pclk_inverted: true
     de_pin: GPIO41
     pclk_pin:
@@ -186,12 +187,12 @@ display:
       ignore_strapping_warning: true
     hsync_pin: GPIO39
     vsync_pin: GPIO40
-    hsync_pulse_width: 10
-    hsync_back_porch: 10
-    hsync_front_porch: 20
-    vsync_pulse_width: 10
-    vsync_back_porch: 10
-    vsync_front_porch: 10
+    hsync_pulse_width: 48
+    hsync_back_porch: 40
+    hsync_front_porch: 40
+    vsync_pulse_width: 31
+    vsync_back_porch: 13
+    vsync_front_porch: 1
     data_pins:
       red:
         - GPIO14

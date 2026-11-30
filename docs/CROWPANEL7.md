@@ -4,9 +4,10 @@ This is the **Elecrow CrowPanel 7.0-inch HMI ESP32 display**: an 800 x 480 panel
 an ESP32-S3-WROOM-1-N4R8 with 4 MB of flash and 8 MB of octal PSRAM. The display drivers are the EK9716BD3 and the
 EK73002. It is not the [CrowPanel Advanced 10.1-inch](CROWPANEL101.md), which is an ESP32-P4.
 
-The pins and timings come from Elecrow's ESPHome example for hardware V1.0 and V2.0. That file sets the pins, inverted
-colours and a 16 MHz pixel clock, and leaves the porches and the clock edge out. The driver of that day fills those in,
-and this file states the same numbers. Nobody here has tried it on the glass yet.
+The pins come from Elecrow's examples for hardware V1.0 and V2.0. Their ESPHome lesson leaves the porches out, and that
+driver's defaults do not sync this panel: the backlight comes on and the glass stays black. The timings here are the
+ones their Arduino uses to draw on this glass, 15 MHz and the wider sync pulses below. The picture has not been
+confirmed on a board here yet.
 
 ## Which board
 
@@ -70,9 +71,9 @@ ships.
     the firmware says which of 0x18, 0x5D and 0x14 answer. If a PCA9557 answers at 0x18, the board is the V3
     revision and the controller is held in reset until that chip releases it, so the firmware runs Elecrow's reset
     before the driver starts.
-  - Display: DE GPIO41, HSYNC GPIO39, VSYNC GPIO40, PCLK GPIO0 at 16 MHz, inverted. Colours inverted. Horizontal
-    porches 10, 10 and 20, vertical 10, 10 and 10, which is what Elecrow's example gets by leaving them out. Red
-    GPIO14, 21, 47, 48, 45. Green GPIO9, 46, 3, 8, 16, 1. Blue GPIO15, 7, 6, 5, 4.
+  - Display: DE GPIO41, HSYNC GPIO39, VSYNC GPIO40, PCLK GPIO0 at 15 MHz, inverted. Colours not inverted. Horizontal
+    pulse 48, back porch 40, front porch 40. Vertical pulse 31, back porch 13, front porch 1. These are the timings
+    in Elecrow's V1/V2 Arduino. Red GPIO14, 21, 47, 48, 45. Green GPIO9, 46, 3, 8, 16, 1. Blue GPIO15, 7, 6, 5, 4.
   - Backlight: GPIO2, PWM at 1220 Hz.
 - The UART headers, the spare GPIO header, the battery connector and the microSD socket are not configured. The
   temperature sensor in Elecrow's lessons is a Crowbits module on the I2C header, not part of the board.
