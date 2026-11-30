@@ -4,17 +4,15 @@ This is the **Elecrow CrowPanel 7.0-inch HMI ESP32 display**: an 800 x 480 panel
 an ESP32-S3-WROOM-1-N4R8 with 4 MB of flash and 8 MB of octal PSRAM. The display drivers are the EK9716BD3 and the
 EK73002. It is not the [CrowPanel Advanced 10.1-inch](CROWPANEL101.md), which is an ESP32-P4.
 
-The pins and timings come from Elecrow's V3 Arduino course and the pin list in the product readme. Elecrow's own
-ESPHome example for V3 agrees on the sync pins, the porches and the 15 MHz pixel clock, and lists the blue data bits
-in a different order. This file follows the Arduino, which is the course Elecrow ships for V3. Nobody here has tried
-it on the glass yet.
+The pins and timings come from Elecrow's ESPHome example for hardware V1.0 and V2.0. That file sets the pins, inverted
+colours and a 16 MHz pixel clock, and leaves the porches and the clock edge out. The driver of that day fills those in,
+and this file states the same numbers. Nobody here has tried it on the glass yet.
 
 ## Which board
 
-**Hardware revision V3.0**, the current one. The revision is printed on the board. V1.0 and V2.0 use the same display
-and touch pins. V3 adds a reset sequence on a PCA9557 so the touch controller starts, and this firmware always runs
-that sequence. V2 added automatic download over USB. A board from before that may need the BOOT button held while
-flashing.
+**Hardware revisions V1.0 and V2.0.** The revision is printed on the board. V3 is a different board: it adds a PCA9557
+on the touch reset, and this firmware is not for it. V2 added automatic download over USB. A V1 board may need the
+BOOT button held while flashing.
 
 ## Install
 
@@ -54,22 +52,24 @@ ships.
   has no camera of its own.
 - Eight megabytes of PSRAM, so a screen can hold 128 tiles on 24 pages, as far as its memory budget allows
   ([TILE_MEMORY.md](TILE_MEMORY.md)).
-- The GT911 reports pixel coordinates, with no calibration. Elecrow's V3 Arduino mirrors both axes. That is what this
-  file does, and it has not been checked on the glass.
+- The GT911 reports pixel coordinates, with no calibration. Elecrow's V1/V2 Arduino maps both axes backwards, and
+  their ESPHome example does not configure touch. This file mirrors both axes. It has not been checked on the glass.
 - LVGL uses a 12 % draw buffer, as the other 800 x 480 boards do.
 
 ## Hardware references
 
 - [Elecrow's repository for this board](https://github.com/Elecrow-RD/CrowPanel-7.0-HMI-ESP32-Display-800x480),
-  hardware V3.0: `example/V3.0/Arduino/Course/LVGL_Arduino7.0` for the pins and the touch reset, and
-  `example/V3.0/ESPHome/basic-hmi-70inch.yaml` for the ESPHome timings.
+  hardware V1.0 and V2.0: `example/V1.0_and_V2.0/Esphome/7.0-ESPHome.yaml` for the display, and
+  `example/V1.0_and_V2.0/Arduino/arduino_code/example_code/touch.h` for the touch axes. Not the V3 examples.
 - [ESPHome MIPI RGB](https://esphome.io/components/display/mipi_rgb/). ESPHome has no model for this panel, so it is
   the generic `RPI` model with this board's pins.
 - The pins:
-  - I2C: SDA GPIO19, SCL GPIO20, for the GT911 and a PCA9557 at 0x18. IO0 resets the GT911, IO1 is its interrupt.
-    The driver polls the touch controller.
-  - Display: DE GPIO41, HSYNC GPIO39, VSYNC GPIO40, PCLK GPIO0 at 15 MHz, inverted. Red GPIO14, 21, 47, 48, 45.
-    Green GPIO9, 46, 3, 8, 16, 1. Blue GPIO15, 7, 6, 5, 4.
+  - I2C: SDA GPIO19, SCL GPIO20, at 50 kHz, the GT911 only. Those pins are also the chip's USB pins. The USB D+
+    pull-up stays on GPIO20 unless it is cleared before the bus starts, and then the controller does not acknowledge
+    (esphome/esphome#15356). Reset and interrupt are not connected. The driver polls the controller.
+  - Display: DE GPIO41, HSYNC GPIO39, VSYNC GPIO40, PCLK GPIO0 at 16 MHz, inverted. Colours inverted. Horizontal
+    porches 10, 10 and 20, vertical 10, 10 and 10, which is what Elecrow's example gets by leaving them out. Red
+    GPIO14, 21, 47, 48, 45. Green GPIO9, 46, 3, 8, 16, 1. Blue GPIO15, 7, 6, 5, 4.
   - Backlight: GPIO2, PWM at 1220 Hz.
 - The UART headers, the spare GPIO header, the battery connector and the microSD socket are not configured. The
   temperature sensor in Elecrow's lessons is a Crowbits module on the I2C header, not part of the board.

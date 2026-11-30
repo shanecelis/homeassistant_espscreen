@@ -1,6 +1,6 @@
 ## Unreleased
 
-- **A new board, experimental: the Elecrow CrowPanel 7.0-inch HMI** (ESP32-S3, 800 x 480, GT911). It shows in New screen as CrowPanel, 7 inch. The compact look, and no camera pictures: the 4 MB slot cannot hold the standard look's fonts as well. The picture, the touch and standby have not been tried on the glass yet. See docs/CROWPANEL7.md.
+- **A new board, experimental: the Elecrow CrowPanel 7.0-inch HMI** (ESP32-S3, 800 x 480, GT911), hardware V1.0 and V2.0. It shows in New screen as CrowPanel, 7 inch. The compact look, and no camera pictures: the 4 MB slot cannot hold the standard look's fonts as well. The display follows Elecrow's example for those revisions: colours inverted, a 16 MHz clock, and that driver's default porches. The touch bus is GPIO19 and GPIO20, which are also the chip's USB pins, so the USB D+ pull-up is released before the bus starts. V3, which adds an expander on the touch reset, is a different board. The picture, the touch and standby have not been tried on the glass yet. See docs/CROWPANEL7.md.
 
 ## 0.4.110 (firmware 0.69.0)
 

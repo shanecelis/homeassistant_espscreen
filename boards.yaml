@@ -215,8 +215,8 @@ crowpanel7:
   name: CrowPanel
   model: 7.0 HMI ESP32-S3
   status: experimental
-  # Elecrow's CrowPanel 7.0-inch HMI, hardware V3.0 (ESP32-S3-WROOM-1-N4R8). V1 and V2 share the pins. Not the
-  # Advanced 10.1-inch ESP32-P4.
+  # Elecrow's CrowPanel 7.0-inch HMI, hardware V1.0 and V2.0 (ESP32-S3-WROOM-1-N4R8). Not the V3 board, which adds a
+  # PCA9557 on the touch reset, and not the Advanced 10.1-inch ESP32-P4.
 
 waveshare4v4:
   file: waveshare-esp32s3-4v4.yaml

@@ -57,7 +57,7 @@ STILL_HELD = {
         'waveshare-esp32s3-35', 'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'wavesharep4',
         'wavesharep47', 'wavesharep47b', 'wt32sc01plus',
     ),
-    'pca9554': ('crowpanel7', 'seeed-sensecap-indicator-d1', 'waveshare-esp32s3-35', 'waveshare-esp32s3-4b',),
+    'pca9554': ('seeed-sensecap-indicator-d1', 'waveshare-esp32s3-35', 'waveshare-esp32s3-4b',),
     'psram': ('freenove-fnk0104s', 'guition-jc3248w535', 'waveshare-esp32s3-35', 'wt32sc01plus',),
     'script': ('reterminald1001',),
     'sensor': ('reterminald1001',),
