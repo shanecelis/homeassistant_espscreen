@@ -1,3 +1,7 @@
+## Unreleased
+
+- **A new board, experimental: the Elecrow CrowPanel 7.0-inch HMI** (ESP32-S3, 800 x 480, GT911). It shows in New screen as CrowPanel, 7 inch. The compact look, and no camera pictures: the 4 MB slot cannot hold the standard look's fonts as well. The picture, the touch and standby have not been tried on the glass yet. See docs/CROWPANEL7.md.
+
 ## 0.4.110 (firmware 0.69.0)
 
 - **A screen built with ESPHome 2026.11 no longer restarts when a media player's card opens.** A screen whose firmware was built outside Tessera with ESPHome 2026.11, in ESPHome Device Builder or with Home Assistant's own firmware update of the device, restarted the moment the card of a player with a track opened: a tap on a media player's tile was enough, every time. The card's seek bar asked where the finger was while there was none on the glass, which the LVGL of ESPHome 2026.11 no longer forgives. Screens that Tessera built itself were not affected. Update the app, then use Update on the screen.

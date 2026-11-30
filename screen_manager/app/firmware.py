@@ -640,6 +640,16 @@ class Firmware:
         meta = self.profile_names().get(self.profile(name).name) or {}
         return bool(SHAPES.get(meta.get('package') or '', {}).get('wide_slots'))
 
+    def bridge_runs(self, name):
+        """Whether the shared bridge can start on this screen (docs/FLASH_LAYOUT.md).
+
+        The bridge is a plain ESP32 (`packages/bridge.yaml`). The CYD and the Hosyond run it when a firmware no
+        longer fits ESPHome's table. An ESP32-S3 with 4 MB, the CrowPanel 7, takes the wide table when it is first
+        flashed over USB and is not given that bridge. A profile the catalog does not name is treated as the ESP32
+        the bridge was written for."""
+        meta = self.profile_names().get(self.profile(name).name) or {}
+        return SHAPES.get(meta.get('package') or '', {}).get('chip') in (None, 'ESP32')
+
     def allow_table_update(self, name):
         """Let the screen's next build take a partition table over Wi-Fi (app 0.4.56): `allow_partition_access: true` in
         the `platform: esphome` item of the profile's own `ota:`, as a new screen's YAML has it (core.installation_yaml).

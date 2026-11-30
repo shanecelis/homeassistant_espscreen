@@ -155,7 +155,8 @@ so a change of look gives other bytes and a whole picture.
 The question names the formats the screen takes, best first (`fmt`), and the app picks per picture
 (`picture_service.format_for`). Every board takes BMP: 8-bit where the owner allows it (a palette of the picture's own
 256 colours, dithered), 24-bit otherwise; the screen decodes it row by row as it comes, without a copy. An ESP32-P4 and
-an ESP32-S3 with PSRAM also take JPEG: their engine takes the format whole (`picture_engine::whole_formats`, which
+an ESP32-S3 with PSRAM also take JPEG when the board is built with camera pictures (the CrowPanel 7.0-inch has the
+PSRAM and not the pictures, because its 4 MB slot cannot hold them, [CROWPANEL7.md](CROWPANEL7.md)): their engine takes the format whole (`picture_engine::whole_formats`, which
 `runtime_tiles::picture_ask` names first in every question), so the download gathers the whole JPEG
 (`picture_fetch::Gather`, at most `MAX_JPEG`) and the engine decodes it, about a tenth of a BMP's bytes on the network.
 A P4 decodes with the hardware decoder its streams use (`picture_engine::decode`, under the same lock of the 2D-DMA, the

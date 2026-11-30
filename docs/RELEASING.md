@@ -280,14 +280,15 @@ build under `.esphome/check`, apart from the profiles of real screens). Check th
 
 **Flash budget of the CYD and every 4 MB board** (app 0.2.78). The CYD has 4 MB of flash and two update slots of
 2,031,616 bytes since it builds with the wide partition table (app 0.4.56, docs/FLASH_LAYOUT.md); with ESPHome's
-own table they were 1,835,008 bytes. A screen that still has that table gets the wide one after an update, and a
-firmware that no longer fits its old slot reaches it over a bridge, so the budget goes by the wide slot. The
+own table they were 1,835,008 bytes. A screen that still has that table gets the wide one after an update. On the ESP32 boards a firmware that no
+longer fits its old slot reaches it over a bridge. The CrowPanel 7 is an ESP32-S3, and its first install writes the
+wide table, so the budget goes by the wide slot either way. The
 Guition's 16 MB leave it far from any limit. The same budget holds for every board with 4 MB
-of flash (`flash_mb` in tools/profiles.py: the CYD, its ILI9342 variant `cyd9342` and the Hosyond 4.0-inch
-`hosyond40`), and `tools/check.sh --firmware` applies it to each one it builds. A change that reaches every board
-builds the sample, which has the CYD only: the other two share its chip, code and look and sit within a few KB of
-it, so the nightly build of every board gates them, and when the CYD is over 90 % the check warns until they are
-built too (`tools/check.sh --firmware --board cyd9342 --board hosyond40`). Measure the CYD on the build users get: the YAML
+of flash (`flash_mb` in tools/profiles.py: the CYD, its ILI9342 variant `cyd9342`, the Hosyond 4.0-inch
+`hosyond40` and the CrowPanel 7.0-inch `crowpanel7`), and `tools/check.sh --firmware` applies it to each one it builds. A change that reaches every board
+builds the sample, which has the CYD only: `cyd9342` and the Hosyond share its chip, code and look and sit within a few KB of
+it. The CrowPanel 7 has the same slot on another chip. The nightly build of every board gates them, and when the CYD is over 90 % the check warns until the other 4 MB boards are
+built too (the warning names them, `tools/check.sh --firmware --board cyd9342 --board hosyond40 --board crowpanel7`). Measure the CYD on the build users get: the YAML
 `core.installation_yaml()` writes has the Wi-Fi fallback access point (`wifi: ap:`) and `captive_portal:` only on a
 board with more than 4 MB of flash (`hotspot` in boards.json, app 0.4.5+). On the CYD they cost 97 KB (1,720,768
 against 1,623,552 bytes with ESPHome 2026.9), so a screen of a 4 MB board is written without them, and the manager

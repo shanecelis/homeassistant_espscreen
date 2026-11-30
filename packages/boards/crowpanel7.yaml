@@ -1,0 +1,177 @@
+# ESP Screens - Elecrow CrowPanel 7.0-inch HMI (800 x 480), EXPERIMENTAL.
+# ESP32-S3-WROOM-1-N4R8: 4 MB flash, 8 MB octal PSRAM, an RGB panel (EK9716BD3 and EK73002) and GT911 capacitive touch.
+# Hardware revision V3.0, the current one. V1.0 and V2.0 use the same pins; V3 adds the PCA9557 sequence that releases
+# the touch controller, which this file always runs. Not the CrowPanel Advanced 10.1-inch ESP32-P4
+# (packages/boards/crowpanel101.yaml). No physical acceptance yet: see docs/CROWPANEL7.md.
+# The compact look, which the other 4 MB boards use. The standard look's fonts, with camera pictures, built an image of
+# 2,343,904 bytes on ESPHome 2026.9.0, 312,288 past the 2,031,616-byte slot (docs/RELEASING.md). 4 x 4 landscape,
+# 2 x 7 portrait. 4 MB of flash, so the wide partition table and the lite tier (docs/FLASH_LAYOUT.md, docs/MODULES.md).
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together. Two entry files include this one:
+# checkout/crowpanel7.yaml (a build on this computer) and packages/crowpanel7.yaml (the package a screen builds from
+# over GitHub).
+esphome:
+  # The 4 MB boards build on ESPHome 2026.9.0, the add-on's, as the CYD and the Hosyond do: on 2026.6.2 the same
+  # firmware is larger, past the flash budget (docs/RELEASING.md). A board file's min_version wins over the core's.
+  min_version: 2026.9.0
+
+packages:
+  # The chip and its memory for an RGB panel, as on the other ESP32-S3 boards with one.
+  hardware: !include ../hardware/esp32s3-rgb.yaml
+  # Wide update slots for 4 MB of flash, and the way a screen that is out there gets them.
+  flash: !include ../hardware/flash-4mb.yaml
+  # The compact look: the standard look's fonts do not fit this flash (the note at the top).
+  look: !include ../looks/compact.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  self_test: !include ../features/self-test.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "crowpanel7"
+  DEVICE_NAME: "crowpanel7-new"
+  DEVICE_FRIENDLY_NAME: "My CrowPanel 7"
+
+  # The glass: the panel's own pixels and its density, 933 diagonal pixels over 7.0 inches.
+  PANEL_W: "800"
+  PANEL_H: "480"
+  DISPLAY_DPI: "133.340"
+  # The tile grid: columns and rows of cells lying down, and standing up.
+  GRID_COLS: "4"
+  GRID_ROWS: "4"
+  GRID_COLS_PORTRAIT: "2"
+  GRID_ROWS_PORTRAIT: "7"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+): the tile list, the cards and the
+  # extras live in PSRAM here, and the memory budget (tile_memory.h) says how many of them a layout really takes.
+  SCREEN_MAX_TILES: "128"
+  SCREEN_MAX_PAGES: "24"
+  SCREEN_MAX_BAR_ITEMS: "12"                   # a wider top bar where the glass has the width for it
+  # LVGL's draw buffer as a share of the screen: 12 % of 800 x 480, as on the other 800 x 480 boards
+  # (docs/ADDING_A_BOARD.md, step 3).
+  LVGL_BUFFER_SIZE: "12%"
+  BACKLIGHT_FREQUENCY: "1220Hz"                 # the backlight's PWM, Elecrow's figure (see the output block)
+  # The bedside clock draws with the display step this board has anyway: its own digits, a page tall, cost about 40 KB of
+  # a 4 MB board's slot (looks/shared/digits.yaml).
+  BEDSIDE_OWN_DIGITS: "0"
+  # Half a page of this glass would be 162 px digits, about 43 KB, and the image was then 1,983,975 bytes, 97.7 % of
+  # the 2,031,616-byte slot. At 64 px, still a step above the setpoint, the image is 1,947,507 bytes, 95.9 %
+  # (ESPHome 2026.9.0, the compact look, no camera pictures). The flash budget never ships past 97 % (docs/RELEASING.md).
+  # Not measured on the glass.
+  FONT_DISPLAY_SIZE: "64"
+  # Elecrow's V3 Arduino maps the GT911 from 800 to 0 and from 480 to 0, so both axes are mirrored. Not seen on the
+  # glass of a board here yet.
+  TOUCH_MIRROR_X: "true"
+  TOUCH_MIRROR_Y: "true"
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esp32:
+  flash_size: 4MB
+
+logger:
+  tx_buffer_size: 2048
+  # GPIO19 and GPIO20 are the touch bus, which are the chip's USB pins, so the USB port is a USB-to-UART chip.
+  # The log goes out over UART0.
+  hardware_uart: UART0
+
+# The GT911 and the PCA9557 that resets it share this bus. The header I2C port is the same two pins.
+i2c:
+  id: touch_bus
+  sda: GPIO19
+  scl: GPIO20
+  frequency: 400kHz
+  scan: true
+
+# The PCA9557 at 0x18 (Elecrow's V3 examples). Its registers match the PCA9554, which is the component ESPHome has.
+# IO0 is the GT911 reset, IO1 its interrupt. V3 holds both low, releases reset, then lets the interrupt be an input,
+# which the GT911 driver does on these two pins (esphome/components/gt911).
+pca9554:
+  - id: touch_io
+    address: 0x18
+    i2c_id: touch_bus
+
+output:
+  # GPIO2 is the backlight LED driver, a PWM at 1220 Hz (Elecrow's ESPHome example, to keep it from flickering).
+  - platform: ledc
+    pin:
+      number: GPIO2
+    id: gpio_backlight_pwm
+    frequency: ${BACKLIGHT_FREQUENCY}
+    min_power: 0.01
+    zero_means_zero: true
+
+# The GT911 reports pixels. Its reset and interrupt are the expander's first two lines, so the driver polls it.
+# The range is stated so a chip that carries a generic resolution still maps onto the glass.
+touchscreen:
+  - platform: gt911
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    update_interval: 20ms
+    reset_pin:
+      pca9554: touch_io
+      number: 0
+      mode:
+        output: true
+    interrupt_pin:
+      pca9554: touch_io
+      number: 1
+      mode:
+        output: true
+    calibration:
+      x_min: 0
+      x_max: ${PANEL_W}
+      y_min: 0
+      y_max: ${PANEL_H}
+
+# ESPHome has no model for this board. The panel is the generic RGB model, with Elecrow's V3 timings. The pins and the
+# 15 MHz pixel clock are the readme's LovyanGFX and the V3 ESPHome example; the V3 Arduino course runs the same pins at
+# 24 MHz with the clock inverted, which is pclk_active_neg. The blue bits are 15, 7, 6, 5, 4, as that Arduino and the
+# readme wire them. Elecrow's ESPHome example lists 15, 5, 6, 7, 4, which swaps two of them. GPIO0 is the pixel clock,
+# so it is not the standby key. GPIO0, GPIO3, GPIO45 and GPIO46 are strapping pins.
+display:
+  - platform: mipi_rgb
+    model: RPI
+    id: my_display
+    dimensions:
+      width: ${PANEL_W}
+      height: ${PANEL_H}
+    color_order: RGB
+    invert_colors: false
+    pclk_frequency: 15MHz
+    pclk_inverted: true
+    de_pin: GPIO41
+    pclk_pin:
+      number: GPIO0
+      ignore_strapping_warning: true
+    hsync_pin: GPIO39
+    vsync_pin: GPIO40
+    hsync_pulse_width: 48
+    hsync_back_porch: 40
+    hsync_front_porch: 40
+    vsync_pulse_width: 31
+    vsync_back_porch: 13
+    vsync_front_porch: 1
+    data_pins:
+      red:
+        - GPIO14
+        - GPIO21
+        - GPIO47
+        - GPIO48
+        - number: GPIO45
+          ignore_strapping_warning: true
+      green:
+        - GPIO9
+        - number: GPIO46
+          ignore_strapping_warning: true
+        - number: GPIO3
+          ignore_strapping_warning: true
+        - GPIO8
+        - GPIO16
+        - GPIO1
+      blue: [GPIO15, GPIO7, GPIO6, GPIO5, GPIO4]
+    update_interval: never
+    auto_clear_enabled: false

@@ -572,7 +572,11 @@ class Updater:
         if word == 'widen':
             if not await self.send_table(inbox, profile, host):
                 return False
-        elif word != 'wide' and (firmware.image_size(profile) or 0) > firmware.NARROW_SLOT:
+        elif (word != 'wide' and (firmware.image_size(profile) or 0) > firmware.NARROW_SLOT
+              and getattr(firmware, 'bridge_runs', lambda _name: True)(profile)):
+            # The shared bridge is a plain ESP32. An ESP32-S3 with 4 MB (the CrowPanel 7) is not given it: a firmware
+            # that does not fit the table the screen still has is installed as usual, and the screen refuses an image
+            # it cannot take. The first install over USB writes the wide table with the firmware.
             return await self.over_bridge(inbox, profile, host)
         return await self.job(profile, 'install', host)
 

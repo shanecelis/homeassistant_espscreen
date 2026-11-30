@@ -1,6 +1,6 @@
 # The flash of a board with 4 MB
 
-A board with 4 MB of flash (the CYD, its ILI9342 variant and the Hosyond 4-inch) builds with a partition table of its
+A board with 4 MB of flash (the CYD, its ILI9342 variant, the Hosyond 4-inch and the CrowPanel 7.0-inch) builds with a partition table of its
 own since firmware 0.33.1 of those boards. It gives each of the two update slots 2,031,616 bytes where ESPHome's own
 table gives 1,835,008. This page says what the table is, how a screen that is already out there gets it without
 losing anything, and what to keep in mind when you change any of it. For what a screen's owner notices and what to
@@ -104,6 +104,11 @@ a third of the old slot.
 The manager writes `<screen>.bridge.yaml` beside the screen's YAML with the screen's name, its `wifi:` and its `ota:`
 block word for word, builds it, installs it, sends the table and installs the screen's own firmware over it. Then it
 removes the file and its build again. The glass is dark for the minute or two this takes.
+
+The bridge is a plain ESP32, the chip of the CYD and the Hosyond. The CrowPanel 7.0-inch is an ESP32-S3 with 4 MB of
+flash. Its first install over USB writes the wide table with the firmware, and an update is not sent across this
+bridge. A firmware that does not fit the table the screen still has is refused by the screen. Putting that firmware
+on is a USB install, which writes the wide table with it.
 
 The bridge has no `api:` block, on purpose. Home Assistant removes the entities a device stops offering, so a bridge
 that talked to Home Assistant would cost a screen all its entities. Without it Home Assistant only sees the screen

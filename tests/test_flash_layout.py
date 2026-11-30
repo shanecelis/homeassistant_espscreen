@@ -138,11 +138,23 @@ class TheBoards(unittest.TestCase):
             self.assertNotIn('flash_layout', path.read_text(), path.name)
 
     def test_one_bridge_fits_them_all(self):
-        """The bridge is built for a plain ESP32; every board that takes the wide table is one."""
+        """The bridge is a plain ESP32. Every wide-table board on that chip can run it. A wide-table board on
+        another chip (the CrowPanel 7 is an ESP32-S3) takes the table on its first USB install and does not run it."""
         for board in WIDE_BOARDS:
             blocks = [load(path.read_text()).get('esp32') or {} for path in profiles.chain(profiles.BOARDS[board])]
-            self.assertIn('esp32dev', [block.get('board') for block in blocks], board)
-            self.assertIn('esp32', [str(block.get('variant')).lower() for block in blocks], board)
+            names = [block.get('board') for block in blocks]
+            variants = [str(block.get('variant')).lower() for block in blocks]
+            if 'esp32s3' in variants:
+                self.assertNotIn('esp32dev', names, board)
+                continue
+            self.assertIn('esp32dev', names, board)
+            self.assertIn('esp32', variants, board)
+
+    def test_the_crowpanel_7_is_an_s3_with_the_wide_table(self):
+        shape = SHAPES['crowpanel7']
+        self.assertEqual(shape['chip'], 'ESP32-S3')
+        self.assertTrue(shape['wide_slots'])
+        self.assertEqual(SHAPES['cyd']['chip'], 'ESP32')
         for name in ('packages/bridge.yaml', 'checkout/bridge.yaml'):
             bridge = load((ROOT / name).read_text())
             self.assertNotIn('api', bridge, f'{name}: Home Assistant removes the entities a device stops offering')
@@ -557,6 +569,17 @@ class TheUpdater(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(m.updates.bridging, {})
             self.assertEqual(m.firmware.bridges, set(), 'the bridge is removed again')
             self.assertNotIn('bridging', json.loads((Path(tmp) / 'updates.json').read_text()))
+
+    async def test_an_s3_too_large_for_the_old_slot_is_not_given_the_esp32_bridge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            m = self.manager(tmp, size=1_900_000, slot=1)
+            m.firmware.bridge_runs = lambda name: False
+            state, calls = await self.update(m)
+            self.assertEqual(calls, [('firmware', 'build'), ('firmware', 'install')])
+            self.assertEqual(state, 'failed')
+            self.assertFalse(m.firmware.screen.wide)
+            self.assertEqual(m.firmware.screen.runs, Screen.OLD, 'a firmware it cannot take is not written')
+            self.assertEqual(m.firmware.bridges, set())
 
     async def test_on_a_slow_flash_chip_the_bridge_moves_to_its_first_slot(self):
         with tempfile.TemporaryDirectory() as tmp:

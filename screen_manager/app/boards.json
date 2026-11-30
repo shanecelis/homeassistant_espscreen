@@ -174,6 +174,106 @@
   "wide_slots": false,
   "width": 1024
  },
+ "checkout/crowpanel7.yaml": {
+  "alert": {
+   "line": 15,
+   "title_line": 20
+  },
+  "battery": false,
+  "board": "crowpanel7",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 7.0,
+   "model": "7.0 HMI ESP32-S3",
+   "name": "CrowPanel",
+   "order": 23,
+   "recommended": false,
+   "settings": [],
+   "status": "experimental",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 4,
+  "dimmable": true,
+  "dpi": 133,
+  "features": [],
+  "firmware": "0.69.0",
+  "fonts": {
+   "headline": 17,
+   "icon": 26,
+   "icon_home": 23,
+   "icon_mini": 17,
+   "label": 10,
+   "setpoint": 37,
+   "sublabel": 10,
+   "sublabel_big": 13,
+   "watch_icon": 11,
+   "watch_value": 21
+  },
+  "height": 480,
+  "hotspot": false,
+  "label_weight": 500,
+  "look": "compact",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [],
+  "orientations": {
+   "landscape": {
+    "columns": 4,
+    "height": 480,
+    "max": [
+     8,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 4,
+    "width": 800
+   },
+   "portrait": {
+    "columns": 2,
+    "height": 800,
+    "max": [
+     5,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 7,
+    "width": 480
+   }
+  },
+  "own_icons": false,
+  "rows": 4,
+  "section": {
+   "band": 20,
+   "ink_top": 3,
+   "line": 12,
+   "title_top": 8
+  },
+  "spacing": {
+   "circle": 34,
+   "gap": 6,
+   "gap_y": 4,
+   "margin": 8,
+   "page_bar": 34,
+   "radius": 17,
+   "tile_pad": 7,
+   "top": 34
+  },
+  "tier": "lite",
+  "wide_slots": true,
+  "width": 800
+ },
  "checkout/cyd.yaml": {
   "alert": {
    "line": 16,
@@ -393,7 +493,7 @@
    "inch": 4.0,
    "model": "FNK0104S",
    "name": "Freenove",
-   "order": 25,
+   "order": 26,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -2288,7 +2388,7 @@
    "inch": 4.0,
    "model": "Indicator D1, D1S, D1L, D1Pro (GX)",
    "name": "SenseCAP",
-   "order": 24,
+   "order": 25,
    "recommended": true,
    "settings": [
     "volume"
@@ -2787,7 +2887,7 @@
    "inch": 10.1,
    "model": "ESP32-P4-WIFI6-Touch-LCD-10.1",
    "name": "Waveshare",
-   "order": 29,
+   "order": 30,
    "recommended": false,
    "settings": [
     "media_player",
@@ -2965,7 +3065,7 @@
    "inch": 10.1,
    "model": "ESP32-P4-WIFI6-Touch-LCD-10.1 V3",
    "name": "Waveshare",
-   "order": 30,
+   "order": 31,
    "recommended": true,
    "settings": [
     "media_player",
@@ -3380,7 +3480,7 @@
    "inch": 4.3,
    "model": "ESP32-S3-Touch-LCD-4.3C",
    "name": "Waveshare",
-   "order": 31,
+   "order": 32,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -3664,7 +3764,7 @@
    "inch": 4.0,
    "model": "ESP32-S3-Touch-LCD-4 V4.0",
    "name": "Waveshare",
-   "order": 23,
+   "order": 24,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -4432,7 +4532,7 @@
    "inch": 7.0,
    "model": "ESP32-P4-WIFI6-Touch-LCD-7",
    "name": "Waveshare",
-   "order": 28,
+   "order": 29,
    "recommended": false,
    "settings": [
     "media_player",
@@ -4610,7 +4710,7 @@
    "inch": 7.0,
    "model": "ESP32-P4-WIFI6-Touch-LCD-7B",
    "name": "Waveshare",
-   "order": 27,
+   "order": 28,
    "recommended": false,
    "settings": [
     "media_player",
@@ -4766,7 +4866,7 @@
    "inch": 3.5,
    "model": "WT32-SC01 Plus",
    "name": "WT32",
-   "order": 26,
+   "order": 27,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -5059,6 +5159,106 @@
   "wide_slots": false,
   "width": 1024
  },
+ "crowpanel7": {
+  "alert": {
+   "line": 15,
+   "title_line": 20
+  },
+  "battery": false,
+  "board": "crowpanel7",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 7.0,
+   "model": "7.0 HMI ESP32-S3",
+   "name": "CrowPanel",
+   "order": 23,
+   "recommended": false,
+   "settings": [],
+   "status": "experimental",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 4,
+  "dimmable": true,
+  "dpi": 133,
+  "features": [],
+  "firmware": "0.69.0",
+  "fonts": {
+   "headline": 17,
+   "icon": 26,
+   "icon_home": 23,
+   "icon_mini": 17,
+   "label": 10,
+   "setpoint": 37,
+   "sublabel": 10,
+   "sublabel_big": 13,
+   "watch_icon": 11,
+   "watch_value": 21
+  },
+  "height": 480,
+  "hotspot": false,
+  "label_weight": 500,
+  "look": "compact",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [],
+  "orientations": {
+   "landscape": {
+    "columns": 4,
+    "height": 480,
+    "max": [
+     8,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 4,
+    "width": 800
+   },
+   "portrait": {
+    "columns": 2,
+    "height": 800,
+    "max": [
+     5,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 7,
+    "width": 480
+   }
+  },
+  "own_icons": false,
+  "rows": 4,
+  "section": {
+   "band": 20,
+   "ink_top": 3,
+   "line": 12,
+   "title_top": 8
+  },
+  "spacing": {
+   "circle": 34,
+   "gap": 6,
+   "gap_y": 4,
+   "margin": 8,
+   "page_bar": 34,
+   "radius": 17,
+   "tile_pad": 7,
+   "top": 34
+  },
+  "tier": "lite",
+  "wide_slots": true,
+  "width": 800
+ },
  "cyd": {
   "alert": {
    "line": 16,
@@ -5278,7 +5478,7 @@
    "inch": 4.0,
    "model": "FNK0104S",
    "name": "Freenove",
-   "order": 25,
+   "order": 26,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -7146,6 +7346,106 @@
   "wide_slots": false,
   "width": 1024
  },
+ "packages/crowpanel7.yaml": {
+  "alert": {
+   "line": 15,
+   "title_line": 20
+  },
+  "battery": false,
+  "board": "crowpanel7",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 7.0,
+   "model": "7.0 HMI ESP32-S3",
+   "name": "CrowPanel",
+   "order": 23,
+   "recommended": false,
+   "settings": [],
+   "status": "experimental",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 4,
+  "dimmable": true,
+  "dpi": 133,
+  "features": [],
+  "firmware": "0.69.0",
+  "fonts": {
+   "headline": 17,
+   "icon": 26,
+   "icon_home": 23,
+   "icon_mini": 17,
+   "label": 10,
+   "setpoint": 37,
+   "sublabel": 10,
+   "sublabel_big": 13,
+   "watch_icon": 11,
+   "watch_value": 21
+  },
+  "height": 480,
+  "hotspot": false,
+  "label_weight": 500,
+  "look": "compact",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [],
+  "orientations": {
+   "landscape": {
+    "columns": 4,
+    "height": 480,
+    "max": [
+     8,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 4,
+    "width": 800
+   },
+   "portrait": {
+    "columns": 2,
+    "height": 800,
+    "max": [
+     5,
+     8
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 7,
+    "width": 480
+   }
+  },
+  "own_icons": false,
+  "rows": 4,
+  "section": {
+   "band": 20,
+   "ink_top": 3,
+   "line": 12,
+   "title_top": 8
+  },
+  "spacing": {
+   "circle": 34,
+   "gap": 6,
+   "gap_y": 4,
+   "margin": 8,
+   "page_bar": 34,
+   "radius": 17,
+   "tile_pad": 7,
+   "top": 34
+  },
+  "tier": "lite",
+  "wide_slots": true,
+  "width": 800
+ },
  "packages/cyd.yaml": {
   "alert": {
    "line": 16,
@@ -7365,7 +7665,7 @@
    "inch": 4.0,
    "model": "FNK0104S",
    "name": "Freenove",
-   "order": 25,
+   "order": 26,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -9260,7 +9560,7 @@
    "inch": 4.0,
    "model": "Indicator D1, D1S, D1L, D1Pro (GX)",
    "name": "SenseCAP",
-   "order": 24,
+   "order": 25,
    "recommended": true,
    "settings": [
     "volume"
@@ -9759,7 +10059,7 @@
    "inch": 10.1,
    "model": "ESP32-P4-WIFI6-Touch-LCD-10.1",
    "name": "Waveshare",
-   "order": 29,
+   "order": 30,
    "recommended": false,
    "settings": [
     "media_player",
@@ -9937,7 +10237,7 @@
    "inch": 10.1,
    "model": "ESP32-P4-WIFI6-Touch-LCD-10.1 V3",
    "name": "Waveshare",
-   "order": 30,
+   "order": 31,
    "recommended": true,
    "settings": [
     "media_player",
@@ -10352,7 +10652,7 @@
    "inch": 4.3,
    "model": "ESP32-S3-Touch-LCD-4.3C",
    "name": "Waveshare",
-   "order": 31,
+   "order": 32,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -10636,7 +10936,7 @@
    "inch": 4.0,
    "model": "ESP32-S3-Touch-LCD-4 V4.0",
    "name": "Waveshare",
-   "order": 23,
+   "order": 24,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -11404,7 +11704,7 @@
    "inch": 7.0,
    "model": "ESP32-P4-WIFI6-Touch-LCD-7",
    "name": "Waveshare",
-   "order": 28,
+   "order": 29,
    "recommended": false,
    "settings": [
     "media_player",
@@ -11582,7 +11882,7 @@
    "inch": 7.0,
    "model": "ESP32-P4-WIFI6-Touch-LCD-7B",
    "name": "Waveshare",
-   "order": 27,
+   "order": 28,
    "recommended": false,
    "settings": [
     "media_player",
@@ -11738,7 +12038,7 @@
    "inch": 3.5,
    "model": "WT32-SC01 Plus",
    "name": "WT32",
-   "order": 26,
+   "order": 27,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -12058,7 +12358,7 @@
    "inch": 4.0,
    "model": "Indicator D1, D1S, D1L, D1Pro (GX)",
    "name": "SenseCAP",
-   "order": 24,
+   "order": 25,
    "recommended": true,
    "settings": [
     "volume"
@@ -12557,7 +12857,7 @@
    "inch": 10.1,
    "model": "ESP32-P4-WIFI6-Touch-LCD-10.1",
    "name": "Waveshare",
-   "order": 29,
+   "order": 30,
    "recommended": false,
    "settings": [
     "media_player",
@@ -12735,7 +13035,7 @@
    "inch": 10.1,
    "model": "ESP32-P4-WIFI6-Touch-LCD-10.1 V3",
    "name": "Waveshare",
-   "order": 30,
+   "order": 31,
    "recommended": true,
    "settings": [
     "media_player",
@@ -13150,7 +13450,7 @@
    "inch": 4.3,
    "model": "ESP32-S3-Touch-LCD-4.3C",
    "name": "Waveshare",
-   "order": 31,
+   "order": 32,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -13434,7 +13734,7 @@
    "inch": 4.0,
    "model": "ESP32-S3-Touch-LCD-4 V4.0",
    "name": "Waveshare",
-   "order": 23,
+   "order": 24,
    "recommended": false,
    "settings": [],
    "status": "experimental",
@@ -14202,7 +14502,7 @@
    "inch": 7.0,
    "model": "ESP32-P4-WIFI6-Touch-LCD-7",
    "name": "Waveshare",
-   "order": 28,
+   "order": 29,
    "recommended": false,
    "settings": [
     "media_player",
@@ -14380,7 +14680,7 @@
    "inch": 7.0,
    "model": "ESP32-P4-WIFI6-Touch-LCD-7B",
    "name": "Waveshare",
-   "order": 27,
+   "order": 28,
    "recommended": false,
    "settings": [
     "media_player",
@@ -14536,7 +14836,7 @@
    "inch": 3.5,
    "model": "WT32-SC01 Plus",
    "name": "WT32",
-   "order": 26,
+   "order": 27,
    "recommended": false,
    "settings": [],
    "status": "experimental",

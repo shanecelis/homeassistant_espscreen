@@ -469,8 +469,9 @@ EOF
 # has the CYD only, so the nightly build of every board gates the other two (and a release near the line builds them,
 # below).
 small_flash_keys() { (cd "$ROOT/tools" && "$PYTHON" -c "import profiles; print(' '.join(b for b in profiles.BOARDS if profiles.flash_mb(b) <= 4))"); }
-# small_flash_unbuilt BOARD...: the 4 MB boards this run did not build, after a CYD image over 90 %: they share its code
-# and its look, so they sit within a few KB of it, on either side.
+# small_flash_unbuilt BOARD...: the 4 MB boards this run did not build, after a CYD image over 90 %. The CYD's own
+# siblings sit within a few KB of it. A 4 MB board on another chip (the CrowPanel 7) has the same slot and is built
+# on its own when the line is close.
 small_flash_unbuilt() {
   local share
   share=$(sed -n '1s/.* = \([0-9.]*\) %.*/\1/p' "$WORK/flash-cyd.txt" 2>/dev/null)
