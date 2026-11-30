@@ -164,7 +164,8 @@ gives it a default (empty, or what most boards do). A hook is for a choice of th
 its code at boot. Every screen reads a touch panel and lights a backlight, so those have no default and a board without
 them does not build. A board file sets a hook only for code no other board has. The CrowPanel 7 sets
 `BOOT_BEFORE_I2C`: GPIO20 is also the chip's USB D+ pin, and that pull-up has to be released before the touch bus
-starts, or nothing on the bus answers (docs/CROWPANEL7.md). The CYD used to drive its backlight and run its self test
+starts, or nothing on the bus answers. It also sets `BOOT_BEFORE_TOUCH`, which logs who answers on that bus and
+releases the controller if an expander is holding it (docs/CROWPANEL7.md). The CYD used to drive its backlight and run its self test
 its own way, which it no longer does.
 
 Hooks are a stretch of C++ inside a shared lambda because ESPHome cannot merge two lambdas into one, and one

@@ -82,6 +82,8 @@ substitutions:
   # Before the I2C bus is set up (priority 1000). A board whose touch pins are also the chip's USB pins releases
   # them here, at priority 1001, or the bus never gets an answer.
   BOOT_BEFORE_I2C: "// nothing releases the touch pins before the bus starts"
+  # After the I2C bus (priority 1000) and before the touch controller (priority 600).
+  BOOT_BEFORE_TOUCH: "// nothing releases the touch controller before it starts"
   BOOT_CARDS_TAIL: ""                              # after the cards' hooks, before the settings page's
   # A board's extras on the settings page (docs/SETTINGS.md, "A board's own settings"): rows a feature or the board file
   # puts in settings_screen::board_rows. A screen without any has no Extras page.
@@ -157,6 +159,11 @@ esphome:
       then:
         - lambda: |-
             ${BOOT_BEFORE_I2C}
+    # After the bus, before the touch controller (docs/PROFILES.md, BOOT_BEFORE_TOUCH).
+    - priority: 850
+      then:
+        - lambda: |-
+            ${BOOT_BEFORE_TOUCH}
     - priority: -100
       then:
         - lambda: |-

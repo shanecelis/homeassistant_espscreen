@@ -64,9 +64,12 @@ ships.
 - [ESPHome MIPI RGB](https://esphome.io/components/display/mipi_rgb/). ESPHome has no model for this panel, so it is
   the generic `RPI` model with this board's pins.
 - The pins:
-  - I2C: SDA GPIO19, SCL GPIO20, at 50 kHz, the GT911 only. Those pins are also the chip's USB pins. The USB D+
-    pull-up stays on GPIO20 unless it is cleared before the bus starts, and then the controller does not acknowledge
-    (esphome/esphome#15356). Reset and interrupt are not connected. The driver polls the controller.
+  - I2C: SDA GPIO19, SCL GPIO20, at 50 kHz. Those pins are also the chip's USB pins. The USB D+ pull-up stays on
+    GPIO20 unless it is cleared before the bus starts, and then nothing on the bus acknowledges
+    (esphome/esphome#15356). V1 and V2 leave reset and interrupt unconnected and the driver polls. Once the bus is up
+    the firmware says which of 0x18, 0x5D and 0x14 answer. If a PCA9557 answers at 0x18, the board is the V3
+    revision and the controller is held in reset until that chip releases it, so the firmware runs Elecrow's reset
+    before the driver starts.
   - Display: DE GPIO41, HSYNC GPIO39, VSYNC GPIO40, PCLK GPIO0 at 16 MHz, inverted. Colours inverted. Horizontal
     porches 10, 10 and 20, vertical 10, 10 and 10, which is what Elecrow's example gets by leaving them out. Red
     GPIO14, 21, 47, 48, 45. Green GPIO9, 46, 3, 8, 16, 1. Blue GPIO15, 7, 6, 5, 4.

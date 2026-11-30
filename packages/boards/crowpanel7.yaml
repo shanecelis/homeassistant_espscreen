@@ -74,6 +74,46 @@ substitutions:
   BOOT_BEFORE_I2C: |-
     CLEAR_PERI_REG_MASK(USB_SERIAL_JTAG_CONF0_REG, USB_SERIAL_JTAG_DP_PULLUP);
     ESP_LOGI("touch", "USB D+ pull-up released so the touch bus can use GPIO20");
+  # The bus is up. Say which of the expander and the two GT911 addresses answer (0 is an answer, 2 is none,
+  # 3 is a bus that never moved). V1 leaves the PCA9557 unused. V3 holds the controller in reset until that
+  # chip releases it, which is Elecrow's sequence, run here only when 0x18 answers.
+  BOOT_BEFORE_TOUCH: |-
+    CLEAR_PERI_REG_MASK(USB_SERIAL_JTAG_CONF0_REG, USB_SERIAL_JTAG_DP_PULLUP);
+    const uint8_t look[3] = {0x18, 0x5D, 0x14};
+    bool expander = false;
+    for (uint8_t addr : look) {
+      auto err = id(touch_bus).write(addr, nullptr, 0);
+      ESP_LOGI("touch", "address 0x%02X %s (%d)", addr, err == esphome::i2c::ERROR_OK ? "answered" : "silent", (int) err);
+      if (addr == 0x18 && err == esphome::i2c::ERROR_OK) expander = true;
+    }
+    if (!expander) {
+      ESP_LOGI("touch", "no PCA9557 at 0x18");
+    } else {
+      const uint8_t all_outputs[2] = {0x03, 0x00};
+      const uint8_t both_low[2] = {0x01, 0x00};
+      const uint8_t reset_high[2] = {0x01, 0x01};
+      const uint8_t int_input[2] = {0x03, 0x02};
+      if (id(touch_bus).write(0x18, all_outputs, 2) != esphome::i2c::ERROR_OK ||
+          id(touch_bus).write(0x18, both_low, 2) != esphome::i2c::ERROR_OK) {
+        ESP_LOGE("touch", "PCA9557 at 0x18 did not take the GT911 reset");
+      } else {
+        delay(20);
+        if (id(touch_bus).write(0x18, reset_high, 2) != esphome::i2c::ERROR_OK) {
+          ESP_LOGE("touch", "PCA9557 at 0x18 did not release the GT911 reset");
+        } else {
+          delay(100);
+          if (id(touch_bus).write(0x18, int_input, 2) != esphome::i2c::ERROR_OK)
+            ESP_LOGE("touch", "PCA9557 at 0x18 did not release the GT911 interrupt");
+          else
+            ESP_LOGI("touch", "PCA9557 reset the GT911");
+          for (uint8_t addr : look) {
+            if (addr == 0x18) continue;
+            auto err = id(touch_bus).write(addr, nullptr, 0);
+            ESP_LOGI("touch", "after reset, address 0x%02X %s (%d)", addr, err == esphome::i2c::ERROR_OK ? "answered" : "silent", (int) err);
+          }
+        }
+      }
+    }
 
 # ============================================================
 # No need to edit below this line.
